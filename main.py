@@ -25,8 +25,8 @@ def send(text: str) -> None:
     if "\n" in text or not text.endswith("."):
         raise ValueError("one text, one line, properly punctuated")
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(text + "\n")
+    with open("/output/entry.txt", "w", encoding="utf-8") as outbox:
+        outbox.write(text + "\n")
     print(text)
 
 
